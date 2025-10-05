@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio de Notebooks</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ======== Estilos Generales ======== */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* ======== Hero con gradiente animado + Parallax ======== */
+    .hero {
+      background: linear-gradient(270deg, #4CAF50, #2e7d32, #388e3c);
+      background-size: 600% 600%;
+      animation: gradientShift 12s ease infinite;
+      color: white;
+      text-align: center;
+      padding: 4rem 1rem 3rem;
+      border-radius: 12px;
+      margin-bottom: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      background-attachment: fixed;
+      /* efecto parallax */
+    }
+
+    @keyframes gradientShift {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .hero img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid white;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      margin: 0.5rem 0;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      margin: 0.3rem 0;
+      opacity: 0.9;
+    }
+
+    /* ======== Navbar centrada ======== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #2e7d32;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      padding: 0.8rem 1.5rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.85;
+      transform: translateY(-2px);
+    }
+
+    /* Botón Dark Mode */
+    .dark-toggle {
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      font-size: 1.4rem;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .dark-toggle:hover {
+      transform: scale(1.2);
+      opacity: 0.8;
+    }
+
+    /* ======== Responsive ======== */
+    @media (max-width: 700px) {
+      .navbar {
+        flex-direction: column;
+        gap: 0.8rem;
+        padding: 1rem;
+      }
+
+      .nav-links {
+        gap: 1.2rem;
+      }
+    }
+
+
+    /* Responsive (pantallas pequeñas) */
+    @media (max-width: 700px) {
+      .navbar {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.8rem;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.2rem;
+      }
+    }
+
+    /* ======== Grid de proyectos ======== */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      padding: 15px;
+      text-align: center;
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 360px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card:hover {
+      transform: translateY(-6px) scale(1.04);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: #eee;
+      transition: transform 0.3s;
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    .card h3 {
+      margin: 10px 0;
+      font-size: 1.1em;
+      min-height: 40px;
+    }
+
+    .btn {
+      margin-top: auto;
+      padding: 10px;
+      background: #4CAF50;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.9em;
+      font-weight: bold;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn:hover {
+      background: #45a049;
+      transform: scale(1.05);
+    }
+
+    /* ======== Skills ======== */
+    .skills {
+      text-align: center;
+      margin: 3rem auto;
+      padding: 2rem;
+      background: #e8f5e9;
+      border-radius: 12px;
+    }
+
+    .skills h2 {
+      margin-bottom: 1rem;
+    }
+
+    .skills i {
+      font-size: 2rem;
+      margin: 0.5rem 1rem;
+      color: #2e7d32;
+      transition: transform 0.3s, color 0.3s;
+    }
+
+    .skills i:hover {
+      transform: scale(1.25);
+      color: #1b5e20;
+    }
+
+    /* ======== Botón flotante volver arriba ======== */
+    .back-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.3rem;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, transform 0.2s;
+      z-index: 1500;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      transform: scale(1.1);
+    }
+
+    /* ======== Footer ======== */
+    footer {
+      background: #2e7d32;
+      color: #f0f0f0;
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: 3rem;
+      border-radius: 12px 12px 0 0;
+    }
+
+    footer p {
+      margin: 0.4rem 0;
+      font-size: 0.95rem;
+    }
+
+    footer a {
+      color: #a5d6a7;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* ======== Dark Mode ======== */
+    .dark-mode {
+      background: #121212;
+      color: #eee;
+    }
+
+    .dark-mode .card {
+      background: #1e1e1e;
+      color: #eee;
+      box-shadow: 0 0 12px rgba(72, 239, 128, 0.15);
+    }
+
+    .dark-mode .skills {
+      background: #1b1b1b;
+    }
+
+    .dark-mode footer {
+      background: #0d0d0d;
+    }
+
+    .dark-mode .btn {
+      background: #388e3c;
+    }
+
+    /* Botón Dark Mode */
+    .dark-toggle {
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      font-size: 1.3rem;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .dark-toggle:hover {
+      transform: scale(1.2);
+      opacity: 0.8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+    <img id="avatar" src="https://avatars.githubusercontent.com/u/9919?s=200&v=4" alt="Avatar">
+    <h1>Portafolio de Proyectos</h1>
+    <p>Explora mis notebooks y proyectos de análisis de datos</p>
+  </header>
+
+  <!-- ======== Navbar centrada y limpia ======== -->
+  <nav class="navbar">
+    <div class="nav-links">
+      <a href="#projects">Proyectos</a>
+      <a href="https://github.com/RobBay" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+      <a href="https://www.linkedin.com/in/danielrobelto-dataanalyst/" target="_blank"><i class="fab fa-linkedin"></i>
+        LinkedIn</a>
+    </div>
+    <button id="darkToggle" class="dark-toggle" title="Cambiar tema">🌙</button>
+  </nav>
+
+
+
+  <!-- loader / lugar de error -->
+  <div id="statusArea" class="loader">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="grid" id="projects"></div>
+
+  <!-- Sección Skills -->
+  <section class="skills">
+    <h2>⚙️ Habilidades</h2>
+    <p>Estas son algunas de las tecnologías que uso en mis proyectos:</p>
+    <div>
+      <i class="fab fa-python" title="Python"></i>
+      <i class="fas fa-database" title="SQL"></i>
+      <i class="fas fa-chart-bar" title="Power BI"></i>
+      <i class="fab fa-github" title="GitHub"></i>
+    </div>
+  </section>
+
+  <footer>
+    <p>📧 <a href="mailto:daleroba@gmail.com">daleroba@gmail.com</a></p>
+    <p>© 2025 Daniel Robelto. Todos los derechos reservados.</p>
+    <p><em>"Transformando datos en decisiones con impacto."</em></p>
+  </footer>
+
+  <script>
+    /*
+      Mejoras para evitar "Error al cargar estructuras del repo":
+      - Usa la rama por defecto del repo.
+      - Comprueba status HTTP y mensajes de error.
+      - Lee notebooks con raw.githubusercontent + TextDecoder('utf-8') para evitar acentos rotos.
+      - Muestra mensajes claros en la UI.
+    */
+
+    /* CONFIG: cambia aquí si quieres probar otro repo/usuario */
+    const username = "RobBay";
+    const repo = "Data-Analyst";
+
+    /* OPCIONAL: si usas un token para dev local (NO lo publiques),
+       ponlo aquí sólo temporalmente. Recomiendo no dejarlo en el repo público.
+    const GITHUB_TOKEN = "ghp_..."; */
+    const GITHUB_TOKEN = ""; // dejar vacío para funcionamiento público
+
+    const statusArea = document.getElementById("statusArea");
+    const projectsContainer = document.getElementById("projects");
+
+    function showStatus(html) {
+      statusArea.innerHTML = html;
+    }
+    function showError(msg) {
+      statusArea.innerHTML = `<div class="error"><strong>Error:</strong> ${escapeHtml(msg)}</div>`;
+      console.error("Portafolio error:", msg);
+    }
+    function clearStatus() {
+      statusArea.innerHTML = "";
+    }
+    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+    async function apiFetch(url, opts = {}) {
+      // helper: add Authorization if token provided
+      const headers = opts.headers || {};
+      if (GITHUB_TOKEN) headers['Authorization'] = `token ${GITHUB_TOKEN}`;
+      opts.headers = headers;
+      const res = await fetch(url, opts);
+      // clone response text/json for better error messages if not ok
+      if (!res.ok) {
+        let text;
+        try { text = await res.text(); } catch (e) { text = res.statusText; }
+        throw new Error(`HTTP ${res.status} ${res.statusText} — ${text}`);
+      }
+      return res;
+    }
+
+    async function loadNotebooks() {
+      try {
+        showStatus('<div class="loader"><div class="spinner"></div></div>');
+        // 1) obtener metadata del repo (incluye default_branch)
+        const repoUrl = `https://api.github.com/repos/${username}/${repo}`;
+        const repoRes = await apiFetch(repoUrl);
+        const repoMeta = await repoRes.json();
+        const branch = repoMeta.default_branch || 'main';
+
+        // 2) obtener árbol recursivo de la rama
+        const treeUrl = `https://api.github.com/repos/${username}/${repo}/git/trees/${encodeURIComponent(branch)}?recursive=1`;
+        const treeRes = await apiFetch(treeUrl);
+        const treeData = await treeRes.json();
+
+        if (!treeData.tree) {
+          throw new Error('El API no devolvió la lista de archivos (tree vacío).');
+        }
+
+        const notebooks = treeData.tree.filter(f => f.path.endsWith('.ipynb'));
+        clearStatus();
+
+        if (notebooks.length === 0) {
+          projectsContainer.innerHTML = '<p>No se encontraron notebooks en el repositorio.</p>';
+          return;
+        }
+
+        // 3) por cada notebook: leer su JSON desde raw.githubusercontent (decodificado UTF-8)
+        for (const [index, nb] of notebooks.entries()) {
+          const base = nb.path.substring(nb.path.lastIndexOf('/') + 1).replace('.ipynb', '');
+          const imgUrl = `https://raw.githubusercontent.com/${username}/${repo}/${branch}/${nb.path.replace('.ipynb', '.png')}`;
+          const binderUrl = `https://mybinder.org/v2/gh/${username}/${repo}/${branch}?labpath=${encodeURIComponent(nb.path)}`;
+          const githubUrl = `https://github.com/${username}/${repo}/blob/main/${nb.path}`;
+          let title = base;
+          let description = "Sin descripción disponible.";
+
+          try {
+            const rawUrl = `https://raw.githubusercontent.com/${username}/${repo}/${branch}/${nb.path}`;
+            // usamos arrayBuffer + TextDecoder para asegurar UTF-8 correcto
+            const rawRes = await fetch(rawUrl);
+            if (!rawRes.ok) throw new Error(`No se pudo leer ${nb.path} (HTTP ${rawRes.status})`);
+            const ab = await rawRes.arrayBuffer();
+            const text = new TextDecoder('utf-8').decode(new Uint8Array(ab));
+            const notebookJSON = JSON.parse(text);
+
+            const markdowns = (notebookJSON.cells || [])
+              .filter(c => c.cell_type === 'markdown')
+              .map(c => Array.isArray(c.source) ? c.source.join('') : (c.source || ''));
+
+            if (markdowns[0]) {
+              // limpiar # de título y tomar primera línea
+              title = markdowns[0].replace(/^#*\s*/g, '').split('\n')[0].trim() || title;
+            }
+            if (markdowns[1]) {
+              description = markdowns[1].trim().replace(/\s+/g, ' ').substring(0, 240) + (markdowns[1].length > 240 ? '...' : '');
+            }
+          } catch (e) {
+            console.warn('No se pudo leer/deserializar notebook:', nb.path, e);
+            // dejamos title base y description por defecto
+          }
+
+          // construir la tarjeta
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.style.animationDelay = `${index * 0.06}s`;
+
+          const img = document.createElement('img');
+          img.src = imgUrl;
+          img.alt = title;
+          img.onerror = () => img.style.display = 'none';
+
+          const h3 = document.createElement('h3');
+          h3.textContent = title;
+
+          const p = document.createElement('p');
+          p.textContent = description;
+
+          const btn = document.createElement('a');
+          btn.className = 'btn';
+          btn.href = binderUrl;
+          btn.target = '_blank';
+          btn.textContent = 'Abrir en Binder';
+
+          // añadir link a GitHub (archivo)
+          const ghLink = document.createElement('a');
+          ghLink.href = githubUrl;
+          ghLink.target = '_blank';
+          ghLink.className = "btn";
+          ghLink.style.background = "#333"
+          ghLink.style.marginLeft = '10px';
+          ghLink.style.fontSize = '0.9rem';
+          ghLink.textContent = 'Ver en GitHub';
+
+          const controls = document.createElement('div');
+          controls.style.marginTop = '10px';
+          controls.appendChild(btn);
+          controls.appendChild(ghLink);
+
+          card.appendChild(img);
+          card.appendChild(h3);
+          card.appendChild(p);
+          card.appendChild(controls);
+          projectsContainer.appendChild(card);
+        }
+
+      } catch (err) {
+        // Mensaje amigable + detalles en consola
+        const friendly = inferFriendlyError(err);
+        showError(friendly.userMessage);
+        console.error('Detalle del error (para debug):', err);
+      }
+    }
+
+    function inferFriendlyError(err) {
+      const msg = String(err.message || err);
+      if (msg.includes('404')) {
+        return { userMessage: 'Repositorio o ruta no encontrada (404). Verifica que "RobBay/Data-Analyst" exista y sea público.', detail: msg };
+      }
+      if (msg.includes('403')) {
+        return { userMessage: 'Acceso denegado o límite de peticiones alcanzado (403). Si haces muchas pruebas, podrías haber superado el límite público de GitHub (60 requests/h).', detail: msg };
+      }
+      if (msg.toLowerCase().includes('rate limit')) {
+        return { userMessage: 'Has alcanzado el límite de peticiones de GitHub (rate limit). Prueba más tarde o usa un token con más cuota.', detail: msg };
+      }
+      return { userMessage: 'Ocurrió un error al leer el repo. Mira la consola para más detalles.', detail: msg };
+    }
+
+    /* Dark mode toggle */
+    /* === Dark Mode Toggle === */
+    const darkToggleBtn = document.getElementById("darkToggle");
+
+    // aplicar preferencia guardada al cargar
+    document.addEventListener("DOMContentLoaded", () => {
+      const savedMode = localStorage.getItem("darkMode");
+      if (savedMode === "enabled") {
+        document.body.classList.add("dark-mode");
+        darkToggleBtn.textContent = "☀️";
+      } else {
+        darkToggleBtn.textContent = "🌙";
+      }
+    });
+
+    // alternar tema al hacer clic
+    darkToggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      const isDark = document.body.classList.contains("dark-mode");
+      darkToggleBtn.textContent = isDark ? "☀️" : "🌙";
+      localStorage.setItem("darkMode", isDark ? "enabled" : "disabled");
+    });
+
+
+    /* back-to-top */
+    const backToTop = document.createElement('button');
+    backToTop.id = 'backToTop';
+    backToTop.className = 'back-to-top';
+    backToTop.innerHTML = '<i class="fas fa-arrow-up"></i>';
+    document.body.appendChild(backToTop);
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 250) backToTop.classList.add('show'); else backToTop.classList.remove('show');
+    });
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    /* inicia */
+    loadNotebooks();
+  </script>
+</body>
+
+</html>
